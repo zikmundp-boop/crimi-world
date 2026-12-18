@@ -152,7 +152,6 @@ setTimeout(async()=>{try{
 setTimeout(()=>{try{
  for(let la=-60;la<=75;la+=15)L.polyline([[la,-180],[la,180]],{color:"#8a93a3",weight:.5,opacity:.18,className:"graticule"}).addTo(map);
  for(let lo=-180;lo<=180;lo+=15)L.polyline([[-60,lo],[80,lo]],{color:"#8a93a3",weight:.5,opacity:.18}).addTo(map);
- const lines=[];map.eachLayer(l=>{if(l.options&&l.options.className==="graticule")lines.push(l)});
- let ph=0;setInterval(()=>{ph+=.08;const o=.12+.14*(0.5+0.5*Math.sin(ph));lines.forEach(l=>l.setStyle({opacity:o}));},80);
+ let wx=-200;setInterval(()=>{wx+=2;if(wx>220)wx=-220;(window._grid||[]).forEach(l=>{const d=Math.abs(l._lo-wx);const glow=Math.max(0,1-d/45);l.setStyle({color:glow>.25?"#7dff9a":"#8a93a3",opacity:.14+.65*glow,weight:.6+1.6*glow});});},50);
 }catch(e){}},900);
 </script></body></html>
