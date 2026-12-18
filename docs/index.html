@@ -79,7 +79,7 @@ const SOURCES=[["Crimi CZ","https://krimi-cz-2.onrender.com/api/news"],["Crimi A
 async function loadLatest(){let all=[];
  for(const [name,url] of SOURCES){try{const d=await (await fetch(url)).json();
   Object.values(d.states||{}).forEach(s=>(s.items||[]).forEach(i=>all.push({country:name,region:s.name,title:i.title,url:i.url,source:i.source,time:i.publishedAt})));}catch(e){}}
- try{const d=await (await fetch("https://japan-krimi-izjf.onrender.com/data/news.json")).json();
+ try{const d=await (await fetch("https://krimi-cz-2.onrender.com/api/japan")).json();
   (d.items||d.news||[]).forEach(i=>all.push({country:"Crimi Japan",region:i.prefecture||"",title:i.title,url:i.link,source:i.source,time:i.time}));}catch(e){}
  const bad=/vražd|mord|murder|zabit|tělo|smrt|útok|pobodal|střel|raub|überfall|attack|killed/i;
  let pick=all.filter(i=>bad.test(i.title)); if(pick.length<8)pick=all;
@@ -125,7 +125,7 @@ async function cubeCounts(){
  const usa=await get("https://crime-map-i742.onrender.com/api/news");
  const cz=await get("https://krimi-cz-2.onrender.com/api/news");
  const at=await get("https://crimi-austria.onrender.com/api/news");const de=await get("https://crimi-germany.onrender.com/api/news");
- const jp=await get("https://japan-krimi-izjf.onrender.com/data/news.json");const ru=await get("https://crimi-russia.onrender.com/api/news");
+ const jp=await get("https://krimi-cz-2.onrender.com/api/japan");const ru=await get("https://crimi-russia.onrender.com/api/news");
  const data=[["USA",usa],["Evropa",cz+at+de],["Asie",jp],["Rusko",ru]];
  const total=data.reduce((a,[,v])=>a+v,0)||1;
  document.getElementById("statCubes").innerHTML=data.map(([n,v])=>
@@ -144,7 +144,7 @@ setTimeout(async()=>{try{
   L.polyline(pts,{color:"#ff5a6a",weight:.7,opacity:.35,dashArray:"3 5"}).addTo(map);}
  for(let i=0;i<cities.length;i++)for(let j=i+1;j<cities.length;j++)if((i+j)%2==0)arc(cities[i],cities[j]);
  const get=async u=>{try{const d=await (await fetch(u)).json();return d.states?Object.values(d.states).reduce((a,s)=>a+(s.count||0),0):(d.items||[]).length}catch(e){return 0}};
- const labels=[["CZ",50.07,14.43,"https://krimi-cz-2.onrender.com/api/news"],["AT",48.2,16.37,"https://crimi-austria.onrender.com/api/news"],["DE",52.52,13.4,"https://crimi-germany.onrender.com/api/news"],["RU",60,90,"https://crimi-russia.onrender.com/api/news"],["USA",39,-98,"https://crime-map-i742.onrender.com/api/news"],["JP",37,138,"https://japan-krimi-izjf.onrender.com/data/news.json"]];
+ const labels=[["CZ",50.07,14.43,"https://krimi-cz-2.onrender.com/api/news"],["AT",48.2,16.37,"https://crimi-austria.onrender.com/api/news"],["DE",52.52,13.4,"https://crimi-germany.onrender.com/api/news"],["RU",60,90,"https://crimi-russia.onrender.com/api/news"],["USA",39,-98,"https://crime-map-i742.onrender.com/api/news"],["JP",37,138,"https://krimi-cz-2.onrender.com/api/japan"]];
  for(const [n,la,lo,u] of labels){const v=await get(u);
   L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="countLabel">${n} ${v||"—"}</div>`,iconSize:[70,22]})}).addTo(map);}
 }catch(e){}},2200);
