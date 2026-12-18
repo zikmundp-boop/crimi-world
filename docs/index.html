@@ -61,7 +61,7 @@ tickClock();setInterval(tickClock,30000);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const LIVE={"Czechia":["Crimi CZ","https://krimi-cz-2.onrender.com"],"Czech Republic":["Crimi CZ","https://krimi-cz-2.onrender.com"],"United States of America":["Crimi USA","https://crime-map-i742.onrender.com"],"Japan":["Crimi Japan","https://japan-krimi-izjf.onrender.com"],"Austria":["Crimi Austria","https://crimi-austria.onrender.com"]};
-const map=L.map("map",{worldCopyJump:true}).setView([25,10],2);
+const map=L.map("map",{worldCopyJump:true}).setView([28,15],1);
 fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json").then(r=>r.json()).then(geo=>{
  L.geoJSON(geo,{style:f=>{const live=LIVE[f.properties.name];return{fillColor:live?"#e63946":"#1c2230",fillOpacity:live?.85:1,color:"#0d0f14",weight:.6}},
  onEachFeature:(f,l)=>{const live=LIVE[f.properties.name];l.bindTooltip(live?live[0]+" — klikni pro mapu":f.properties.name+" · brzy");
