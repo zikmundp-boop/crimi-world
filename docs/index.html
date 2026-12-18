@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0d0f14;color:#eef1f6}
 header{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid #262c38;background:#161a22}
-.brand{font-weight:800;letter-spacing:.04em;margin-right:.6rem}.brand b{color:#e63946}
+.brand{font-weight:800;letter-spacing:.04em;margin-right:.6rem}.brand b{color:#c94f5d}
 nav a{color:#9aa3b2;text-decoration:none;border:1px solid #262c38;border-radius:999px;padding:.25rem .8rem;font-size:.85rem}
 nav a:hover{color:#fff}main{max-width:1600px;width:96vw;margin:0 auto;padding:1.5rem 1rem 3rem}
 h1{font-size:2rem;margin:.5rem 0}.sub{color:#9aa3b2;margin-bottom:1.5rem}
@@ -13,7 +13,7 @@ h1{font-size:2rem;margin:.5rem 0}.sub{color:#9aa3b2;margin-bottom:1.5rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
 .card{background:#161a22;border:1px solid #262c38;border-radius:16px;padding:1.2rem}
 .card h2{margin:0 0 .5rem}.card p{color:#9aa3b2}
-.card a{display:inline-block;margin:.2rem .3rem .2rem 0;color:#fff;background:#e63946;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700}
+.card a{display:inline-block;margin:.2rem .3rem .2rem 0;color:#fff;background:#c94f5d;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700}
 .card a.soon{background:#262c38;color:#9aa3b2}
 footer{color:#9aa3b2;text-align:center;padding:2rem 1rem;font-size:.85rem}
 </style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><style>
@@ -44,12 +44,12 @@ img,iframe{max-width:100%}
 <a href="https://crime-map-i742.onrender.com">Crimi USA</a>
 <a href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a></nav></header>
 <main>
-<div style="color:#e63946;font-weight:800;letter-spacing:3px;font-size:13px">CRIMI WORLD</div><h1 style="font-size:clamp(28px,5vw,52px);line-height:1.1;margin:6px 0 14px">Kriminalita ve světě, <span style="color:#e63946">živě</span> na mapě</h1>
+<div style="color:#c94f5d;font-weight:800;letter-spacing:3px;font-size:13px">CRIMI WORLD</div><h1 style="font-size:clamp(28px,5vw,52px);line-height:1.1;margin:6px 0 14px">Kriminalita ve světě, <span style="color:#c94f5d">živě</span> na mapě</h1>
 <p class="sub">Kriminální zprávy podle regionů a zemí. Vyber region na mapě, nebo zemi níže.</p>
 <div id="cityClock" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:10px;background:#161a22;border:1px solid #262c38;border-radius:12px;margin-bottom:14px;font-size:15px"></div>
 <script>
 function tickClock(){const now=new Date();const cities=[["New York","America/New_York"],["Paříž","Europe/Paris"],["Tokio","Asia/Tokyo"],["Praha","Europe/Prague"]];
- document.getElementById("cityClock").innerHTML=cities.map(([n,tz])=>`<span><b style="color:#e63946">${n}</b> ${now.toLocaleTimeString("cs-CZ",{timeZone:tz,hour:"2-digit",minute:"2-digit"})} · ${now.toLocaleDateString("cs-CZ",{timeZone:tz,day:"numeric",month:"numeric"})}</span>`).join("");}
+ document.getElementById("cityClock").innerHTML=cities.map(([n,tz])=>`<span><b style="color:#c94f5d">${n}</b> ${now.toLocaleTimeString("cs-CZ",{timeZone:tz,hour:"2-digit",minute:"2-digit"})} · ${now.toLocaleDateString("cs-CZ",{timeZone:tz,day:"numeric",month:"numeric"})}</span>`).join("");}
 tickClock();setInterval(tickClock,30000);
 </script><div id="map" style="height:520px;border-radius:16px;border:1px solid #262c38;background:#0a0c10"></div>
 <div class="grid">
@@ -65,9 +65,9 @@ tickClock();setInterval(tickClock,30000);
 const LIVE={"Greenland":["Crimi Europe","https://crimi-europe.onrender.com"],"Canada":["Crimi Canada","https://crimi-canada.onrender.com"],"Albania":["Crimi Europe","https://crimi-europe.onrender.com"],"Andorra":["Crimi Europe","https://crimi-europe.onrender.com"],"Armenia":["Crimi Europe","https://crimi-europe.onrender.com"],"Azerbaijan":["Crimi Europe","https://crimi-europe.onrender.com"],"Belarus":["Crimi Europe","https://crimi-europe.onrender.com"],"Belgium":["Crimi Europe","https://crimi-europe.onrender.com"],"Bosnia and Herzegovina":["Crimi Europe","https://crimi-europe.onrender.com"],"Bulgaria":["Crimi Europe","https://crimi-europe.onrender.com"],"Croatia":["Crimi Europe","https://crimi-europe.onrender.com"],"Cyprus":["Crimi Europe","https://crimi-europe.onrender.com"],"Denmark":["Crimi Europe","https://crimi-europe.onrender.com"],"Estonia":["Crimi Europe","https://crimi-europe.onrender.com"],"Finland":["Crimi Europe","https://crimi-europe.onrender.com"],"France":["Crimi Europe","https://crimi-europe.onrender.com"],"Georgia":["Crimi Europe","https://crimi-europe.onrender.com"],"Greece":["Crimi Europe","https://crimi-europe.onrender.com"],"Hungary":["Crimi Europe","https://crimi-europe.onrender.com"],"Iceland":["Crimi Europe","https://crimi-europe.onrender.com"],"Ireland":["Crimi Europe","https://crimi-europe.onrender.com"],"Italy":["Crimi Europe","https://crimi-europe.onrender.com"],"Kosovo":["Crimi Europe","https://crimi-europe.onrender.com"],"Latvia":["Crimi Europe","https://crimi-europe.onrender.com"],"Liechtenstein":["Crimi Europe","https://crimi-europe.onrender.com"],"Lithuania":["Crimi Europe","https://crimi-europe.onrender.com"],"Luxembourg":["Crimi Europe","https://crimi-europe.onrender.com"],"Malta":["Crimi Europe","https://crimi-europe.onrender.com"],"Moldova":["Crimi Europe","https://crimi-europe.onrender.com"],"Monaco":["Crimi Europe","https://crimi-europe.onrender.com"],"Montenegro":["Crimi Europe","https://crimi-europe.onrender.com"],"Netherlands":["Crimi Europe","https://crimi-europe.onrender.com"],"North Macedonia":["Crimi Europe","https://crimi-europe.onrender.com"],"Macedonia":["Crimi Europe","https://crimi-europe.onrender.com"],"Norway":["Crimi Europe","https://crimi-europe.onrender.com"],"Poland":["Crimi Europe","https://crimi-europe.onrender.com"],"Portugal":["Crimi Europe","https://crimi-europe.onrender.com"],"Romania":["Crimi Europe","https://crimi-europe.onrender.com"],"San Marino":["Crimi Europe","https://crimi-europe.onrender.com"],"Serbia":["Crimi Europe","https://crimi-europe.onrender.com"],"Slovakia":["Crimi Europe","https://crimi-europe.onrender.com"],"Slovenia":["Crimi Europe","https://crimi-europe.onrender.com"],"Spain":["Crimi Europe","https://crimi-europe.onrender.com"],"Sweden":["Crimi Europe","https://crimi-europe.onrender.com"],"Switzerland":["Crimi Europe","https://crimi-europe.onrender.com"],"Turkey":["Crimi Europe","https://crimi-europe.onrender.com"],"Ukraine":["Crimi Europe","https://crimi-europe.onrender.com"],"United Kingdom":["Crimi Europe","https://crimi-europe.onrender.com"],"Vatican":["Crimi Europe","https://crimi-europe.onrender.com"],"Czechia":["Crimi CZ","https://krimi-cz-2.onrender.com"],"Czech Republic":["Crimi CZ","https://krimi-cz-2.onrender.com"],"United States of America":["Crimi USA","https://crime-map-i742.onrender.com"],"Japan":["Crimi Japan","https://japan-krimi-izjf.onrender.com"],"Austria":["Crimi Austria","https://crimi-austria.onrender.com"],"Germany":["Crimi Germany","https://crimi-germany.onrender.com"],"Russia":["Crimi Russia","https://crimi-russia.onrender.com"]};
 const map=L.map("map",{worldCopyJump:true,zoomSnap:0.1,zoomDelta:0.5}).setView([28,15],1);
 fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json").then(r=>r.json()).then(geo=>{
- L.geoJSON(geo,{style:f=>{const live=LIVE[f.properties.name];return{fillColor:live?"#e63946":"#1c2230",fillOpacity:live?.85:1,color:"#0d0f14",weight:.6}},
+ L.geoJSON(geo,{style:f=>{const live=LIVE[f.properties.name];return{fillColor:live?"#c94f5d":"#1c2230",fillOpacity:live?.85:1,color:"#0d0f14",weight:.6}},
  onEachFeature:(f,l)=>{const live=LIVE[f.properties.name];l.bindTooltip(live?live[0]+" — klikni pro mapu":f.properties.name+" · brzy");
-  l.on("mouseover",()=>l.setStyle({fillColor:live?"#ff5a6a":"#2a3147"}));l.on("mouseout",()=>l.setStyle({fillColor:live?"#e63946":"#1c2230"}));
+  l.on("mouseover",()=>l.setStyle({fillColor:live?"#ff5a6a":"#2a3147"}));l.on("mouseout",()=>l.setStyle({fillColor:live?"#c94f5d":"#1c2230"}));
   if(live)l.on("click",()=>location.href=live[1]);}}).addTo(map);});
 </script><section id="latestPanel" style="margin-top:18px;background:#161a22;border:1px solid #262c38;border-radius:16px;padding:16px">
 <h2 style="margin:0 0 4px">Nejhorší zprávy právě teď</h2>
@@ -84,7 +84,7 @@ async function loadLatest(){let all=[];
  let pick=all.filter(i=>bad.test(i.title)); if(pick.length<8)pick=all;
  pick.sort(()=>Math.random()-.5); pick=pick.slice(0,8);
  document.getElementById("latestList").innerHTML=pick.length?pick.map(i=>
-  `<div style="padding:10px 0;border-top:1px solid #262c38"><span style="color:#e63946;font-weight:700">${i.country}</span> <span style="color:#9aa3b2">${i.region||""}</span><br><a href="${i.url}" target="_blank" rel="noopener" style="color:#f2f4f8;text-decoration:none">${i.title}</a></div>`).join("")
+  `<div style="padding:10px 0;border-top:1px solid #262c38"><span style="color:#c94f5d;font-weight:700">${i.country}</span> <span style="color:#9aa3b2">${i.region||""}</span><br><a href="${i.url}" target="_blank" rel="noopener" style="color:#f2f4f8;text-decoration:none">${i.title}</a></div>`).join("")
   :"Zprávy se teď nepodařilo načíst, zkus to za chvíli.";}
 loadLatest();
 </script><!-- Crimi © Petr Zikmund. Original design and code. --><footer style="text-align:center;color:#9aa3b2;padding:18px;font-size:13px">© 2026 Petr Zikmund & Kyoto · Crimi World · Všechna práva vyhrazena</footer><style>
@@ -128,14 +128,14 @@ async function cubeCounts(){
  const data=[["Amerika (USA + Kanada)",usa+ca],["Evropa",eu||cz+at+de],["Asie",jp],["Rusko",ru]];
  const total=data.reduce((a,[,v])=>a+v,0)||1;
  document.getElementById("statCubes").innerHTML=data.map(([n,v])=>
-  `<div style="background:${v&&v/total>=.4?"#2a1418":v&&v/total<=.15?"#12241a":"#241d12"};border:1px solid #262c38;border-top:3px solid ${v&&v/total>=.4?"#e63946":v&&v/total<=.15?"#2ecc71":"#f5a623"};border-radius:14px;padding:16px;text-align:center">
+  `<div style="background:${v&&v/total>=.4?"#2a1418":v&&v/total<=.15?"#12241a":"#241d12"};border:1px solid #262c38;border-top:3px solid ${v&&v/total>=.4?"#c94f5d":v&&v/total<=.15?"#2ecc71":"#f5a623"};border-radius:14px;padding:16px;text-align:center">
    <div style="color:#9aa3b2;font-weight:700;letter-spacing:2px">${n}</div>
    <div style="font-size:34px;font-weight:800">${v?v:"—"}</div>
    <div style="color:${v&&v/total>=.4?"#ff5a6a":v&&v/total<=.15?"#2ecc71":"#f5a623"};font-weight:700">${v?Math.round(v/total*100)+" %":"brzy"}</div>
    <div style="color:#9aa3b2;font-size:13px">zpráv zaznamenáno</div></div>`).join("");
 }
 cubeCounts();window.addEventListener('load',()=>{const l=document.getElementById('mapLayout'),s=document.getElementById('statCubes');if(l&&s)l.after(s);});
-</script><style>.countLabel{background:#e63946;color:#fff;font-weight:800;border-radius:999px;padding:1px 6px;font-size:11px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}</style>
+</script><style>.countLabel{background:#c94f5d;color:#fff;font-weight:800;border-radius:999px;padding:1px 6px;font-size:11px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}</style>
 <script>
 setTimeout(async()=>{try{
  const cities=[[50.07,14.43],[48.2,16.37],[52.52,13.4],[55.75,37.61],[40.71,-74],[34.05,-118.24],[35.68,139.69],[48.85,2.35],[41.87,-87.62],[29.76,-95.36]];
@@ -166,18 +166,18 @@ setTimeout(async()=>{try{
  const ca=await get("https://crimi-canada.onrender.com/api/news");
  const sum=d=>d&&d.states?Object.values(d.states).reduce((a,s)=>a+(s.count||0),0):0;
  en["United States of America"]=sum(usa);en["Canada"]=sum(ca);
- const heatColors=n=>n>=500?"#ff1f2d":n>=200?"#e63946":n>=100?"#b01e2c":n>=50?"#7a1620":n>0?"#4a1016":"#262c38";
+ const heatColors=n=>n>=500?"#d95f6a":n>=200?"#c94f5d":n>=100?"#b01e2c":n>=50?"#7a1620":n>0?"#4a1016":"#262c38";
  map.eachLayer(l=>{if(l.feature){const name=l.feature.properties?.name;const n=en[name];
   if(n!==undefined)l.setStyle({fillColor:heatColors(n),fillOpacity:0.95});}});
 }catch(e){}},2500);
 </script><div id="langBar" style="position:fixed;top:10px;right:12px;z-index:9999;display:flex;gap:6px">
-<button data-lang="cs" style="background:#e63946;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">CZ</button>
+<button data-lang="cs" style="background:#c94f5d;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">CZ</button>
 <button data-lang="en" style="background:#262c38;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">EN</button></div>
 <script>
 (function(){const dict={"Kriminalita ve světě,":"Crime around the world,","živě":"live","na mapě":"on the map","Všechna práva vyhrazena":"All rights reserved","Amerika (USA + Kanada)":"America (USA + Canada)","Evropa":"Europe","Asie":"Asia","Rusko":"Russia","Nejhorší zprávy právě teď":"Worst news right now","Všechny státy Evropy":"All European countries","Všech 50 evropských států na jedné mapě.":"All 50 European countries on one map.","zpráv zaznamenáno":"stories recorded","Vraždy":"Murders","Drogy":"Drugs","Krádeže a loupeže":"Theft and robbery","Podvody":"Fraud","Násilí a útoky":"Violence and attacks","Nehody":"Accidents","Vše":"All","Celá Evropa":"All Europe","Celá Kanada":"All Canada","Celé Rakousko":"All Austria","Celé Německo":"All Germany","Celé Rusko":"All Russia","Tvůj místní čas:":"Your local time:","Krimi zprávy z Česka podle krajů":"Crime news from Czechia by region","Krimi zprávy z Rakouska podle spolkových zemí":"Crime news from Austria by state","Krimi zprávy z Německa podle spolkových zemí":"Crime news from Germany by state","Krimi zprávy z Ruska podle regionů":"Crime news from Russia by region","Krimi zprávy z Evropy podle států":"Crime news from Europe by country","Krimi zprávy z Kanady podle provincií":"Crime news from Canada by province"};
 const rev=Object.fromEntries(Object.entries(dict).map(([k,v])=>[v,k]));
 function setLang(l){localStorage.setItem("crimiLang",l);const map=l==="en"?dict:rev;
-document.querySelectorAll("#langBar button").forEach(b=>b.style.background=b.dataset.lang===l?"#e63946":"#262c38");
+document.querySelectorAll("#langBar button").forEach(b=>b.style.background=b.dataset.lang===l?"#c94f5d":"#262c38");
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
 while(n=walker.nextNode()){let t=n.nodeValue;for(const [k,v] of Object.entries(map).sort((a,b)=>b[0].length-a[0].length))if(t.includes(k))t=t.replaceAll(k,v);n.nodeValue=t;}}
 document.querySelectorAll("#langBar button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
