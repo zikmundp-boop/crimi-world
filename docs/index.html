@@ -155,4 +155,20 @@ window._grid=[];
 for(let lo=-180;lo<=180;lo+=15){let l=L.polyline([[-60,lo],[80,lo]],{color:"#8a93a3",weight:.5,opacity:.18}).addTo(map);l._lo=lo;_grid.push(l)} 
  let wx=-200;setInterval(()=>{wx+=2;if(wx>220)wx=-220;(window._grid||[]).forEach(l=>{const d=Math.abs(l._lo-wx);const glow=Math.max(0,1-d/45);l.setStyle({color:glow>.25?"#7dff9a":"#8a93a3",opacity:.10+.13*glow,weight:.5+.3*glow});});},50);
 }catch(e){}},900);
+</script><script>
+setTimeout(async()=>{try{
+ const get=async u=>{try{const d=await (await fetch(u)).json();return d;}catch(e){return null}};
+ const eu=await get("https://crimi-europe.onrender.com/api/news");
+ const counts={};
+ if(eu&&eu.states)Object.values(eu.states).forEach(s=>counts[s.name]=s.count);
+ const en={};const cz2en={"Česko":"Czechia","Rakousko":"Austria","Německo":"Germany","Rusko":"Russia","Španělsko":"Spain","Švédsko":"Sweden","Švýcarsko":"Switzerland","Francie":"France","Itálie":"Italy","Polsko":"Poland","Portugalsko":"Portugal","Nizozemsko":"Netherlands","Belgie":"Belgium","Dánsko":"Denmark","Norsko":"Norway","Finsko":"Finland","Irsko":"Ireland","Velká Británie":"United Kingdom","Řecko":"Greece","Maďarsko":"Hungary","Slovensko":"Slovakia","Chorvatsko":"Croatia","Rumunsko":"Romania","Bulharsko":"Bulgaria","Ukrajina":"Ukraine","Turecko":"Turkey"};
+ Object.entries(counts).forEach(([k,v])=>{if(cz2en[k])en[cz2en[k]]=v;});
+ const usa=await get("https://crime-map-i742.onrender.com/api/news");
+ const ca=await get("https://crimi-canada.onrender.com/api/news");
+ const sum=d=>d&&d.states?Object.values(d.states).reduce((a,s)=>a+(s.count||0),0):0;
+ en["United States of America"]=sum(usa);en["Canada"]=sum(ca);
+ const heatColors=n=>n>=500?"#ff1f2d":n>=200?"#e63946":n>=100?"#b01e2c":n>=50?"#7a1620":n>0?"#4a1016":"#262c38";
+ map.eachLayer(l=>{if(l.feature){const name=l.feature.properties?.name;const n=en[name];
+  if(n!==undefined)l.setStyle({fillColor:heatColors(n),fillOpacity:0.95});}});
+}catch(e){}},2500);
 </script></body></html>
