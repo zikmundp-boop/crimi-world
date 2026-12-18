@@ -51,7 +51,7 @@ tickClock();setInterval(tickClock,30000);
 </script><div id="map" style="height:520px;border-radius:16px;border:1px solid #262c38;background:#0a0c10"></div>
 <div class="grid">
 <section class="card" id="europe"><h2>Crimi Europe</h2><p>Česko už běží, další země přibudou.</p>
-<a href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="soon">Slovensko · brzy</a><a class="soon">Polsko · brzy</a><a href="https://crimi-austria.onrender.com">Crimi Austria</a><a href="https://crimi-germany.onrender.com">Crimi Germany</a></section>
+<a href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="soon">Slovensko · brzy</a><a class="soon">Polsko · brzy</a><a href="https://crimi-austria.onrender.com">Crimi Austria</a><a href="https://crimi-germany.onrender.com">Crimi Germany</a><a href="https://crimi-russia.onrender.com">Crimi Russia</a></section>
 <section class="card" id="asia"><h2>Crimi Asia</h2><p>Japonsko podle prefektur, čerstvé zprávy každých 30 minut.</p>
 <a href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a><a class="soon">Korea · brzy</a><a class="soon">Tchaj-wan · brzy</a></section>
 <section class="card" id="america"><h2>Crimi America</h2><p>USA podle států, nejnovější zprávy z celé země.</p>
@@ -60,7 +60,7 @@ tickClock();setInterval(tickClock,30000);
 <footer>Crimi World · Počet zpráv z médií není přesný počet trestných činů.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const LIVE={"Czechia":["Crimi CZ","https://krimi-cz-2.onrender.com"],"Czech Republic":["Crimi CZ","https://krimi-cz-2.onrender.com"],"United States of America":["Crimi USA","https://crime-map-i742.onrender.com"],"Japan":["Crimi Japan","https://japan-krimi-izjf.onrender.com"],"Austria":["Crimi Austria","https://crimi-austria.onrender.com"],"Germany":["Crimi Germany","https://crimi-germany.onrender.com"]};
+const LIVE={"Czechia":["Crimi CZ","https://krimi-cz-2.onrender.com"],"Czech Republic":["Crimi CZ","https://krimi-cz-2.onrender.com"],"United States of America":["Crimi USA","https://crime-map-i742.onrender.com"],"Japan":["Crimi Japan","https://japan-krimi-izjf.onrender.com"],"Austria":["Crimi Austria","https://crimi-austria.onrender.com"],"Germany":["Crimi Germany","https://crimi-germany.onrender.com"],"Russia":["Crimi Russia","https://crimi-russia.onrender.com"]};
 const map=L.map("map",{worldCopyJump:true}).setView([28,15],1);
 fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json").then(r=>r.json()).then(geo=>{
  L.geoJSON(geo,{style:f=>{const live=LIVE[f.properties.name];return{fillColor:live?"#e63946":"#1c2230",fillOpacity:live?.85:1,color:"#0d0f14",weight:.6}},
@@ -72,7 +72,7 @@ fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.g
 <p style="color:#9aa3b2;margin:0 0 12px">Náhodný výběr nejnovějších zpráv ze všech zemí Crimi.</p>
 <div id="latestList">Načítám zprávy…</div></section>
 <script>
-const SOURCES=[["Crimi CZ","https://krimi-cz-2.onrender.com/api/news"],["Crimi Austria","https://crimi-austria.onrender.com/api/news"],["Crimi Germany","https://crimi-germany.onrender.com/api/news"],["Crimi USA","https://crime-map-i742.onrender.com/api/news"]];
+const SOURCES=[["Crimi CZ","https://krimi-cz-2.onrender.com/api/news"],["Crimi Austria","https://crimi-austria.onrender.com/api/news"],["Crimi Germany","https://crimi-germany.onrender.com/api/news"],["Crimi Russia","https://crimi-russia.onrender.com/api/news"],["Crimi USA","https://crime-map-i742.onrender.com/api/news"]];
 async function loadLatest(){let all=[];
  for(const [name,url] of SOURCES){try{const d=await (await fetch(url)).json();
   Object.values(d.states||{}).forEach(s=>(s.items||[]).forEach(i=>all.push({country:name,region:s.name,title:i.title,url:i.url,source:i.source,time:i.publishedAt})));}catch(e){}}
@@ -122,14 +122,14 @@ async function cubeCounts(){
  const usa=await get("https://crime-map-i742.onrender.com/api/news");
  const cz=await get("https://krimi-cz-2.onrender.com/api/news");
  const at=await get("https://crimi-austria.onrender.com/api/news");const de=await get("https://crimi-germany.onrender.com/api/news");
- const jp=await get("https://japan-krimi-izjf.onrender.com/data/news.json");
- const data=[["USA",usa],["Evropa",cz+at+de],["Asie",jp],["Rusko",0]];
+ const jp=await get("https://japan-krimi-izjf.onrender.com/data/news.json");const ru=await get("https://crimi-russia.onrender.com/api/news");
+ const data=[["USA",usa],["Evropa",cz+at+de],["Asie",jp],["Rusko",ru]];
  const total=data.reduce((a,[,v])=>a+v,0)||1;
  document.getElementById("statCubes").innerHTML=data.map(([n,v])=>
-  `<div style="background:#161a22;border:1px solid #262c38;border-top:3px solid #e63946;border-radius:14px;padding:16px;text-align:center">
+  `<div style="background:${v&&v/total>=.4?"#2a1418":v&&v/total<=.15?"#12241a":"#241d12"};border:1px solid #262c38;border-top:3px solid ${v&&v/total>=.4?"#e63946":v&&v/total<=.15?"#2ecc71":"#f5a623"};border-radius:14px;padding:16px;text-align:center">
    <div style="color:#9aa3b2;font-weight:700;letter-spacing:2px">${n}</div>
    <div style="font-size:34px;font-weight:800">${v?v:"—"}</div>
-   <div style="color:#e63946;font-weight:700">${v?Math.round(v/total*100)+" %":"brzy"}</div>
+   <div style="color:${v&&v/total>=.4?"#ff5a6a":v&&v/total<=.15?"#2ecc71":"#f5a623"};font-weight:700">${v?Math.round(v/total*100)+" %":"brzy"}</div>
    <div style="color:#9aa3b2;font-size:13px">zpráv zaznamenáno</div></div>`).join("");
 }
 cubeCounts();window.addEventListener('load',()=>{const l=document.getElementById('mapLayout'),s=document.getElementById('statCubes');if(l&&s)l.after(s);});
