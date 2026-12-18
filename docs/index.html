@@ -136,4 +136,16 @@ async function cubeCounts(){
    <div style="color:#9aa3b2;font-size:13px">zpráv zaznamenáno</div></div>`).join("");
 }
 cubeCounts();window.addEventListener('load',()=>{const l=document.getElementById('mapLayout'),s=document.getElementById('statCubes');if(l&&s)l.after(s);});
+</script><style>.countLabel{background:#e63946;color:#fff;font-weight:800;border-radius:999px;padding:2px 8px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}</style>
+<script>
+setTimeout(async()=>{try{
+ const cities=[[50.07,14.43],[48.2,16.37],[52.52,13.4],[55.75,37.61],[40.71,-74],[34.05,-118.24],[35.68,139.69],[48.85,2.35],[41.87,-87.62],[29.76,-95.36]];
+ function arc(a,b){const pts=[];for(let i=0;i<=40;i++){const f=i/40;pts.push([a[0]+(b[0]-a[0])*f+Math.sin(f*Math.PI)*10,a[1]+(b[1]-a[1])*f]);}
+  L.polyline(pts,{color:"#ff5a6a",weight:.7,opacity:.35,dashArray:"3 5"}).addTo(map);}
+ for(let i=0;i<cities.length;i++)for(let j=i+1;j<cities.length;j++)if((i+j)%2==0)arc(cities[i],cities[j]);
+ const get=async u=>{try{const d=await (await fetch(u)).json();return d.states?Object.values(d.states).reduce((a,s)=>a+(s.count||0),0):(d.items||[]).length}catch(e){return 0}};
+ const labels=[["CZ",50.07,14.43,"https://krimi-cz-2.onrender.com/api/news"],["AT",48.2,16.37,"https://crimi-austria.onrender.com/api/news"],["DE",52.52,13.4,"https://crimi-germany.onrender.com/api/news"],["RU",60,90,"https://crimi-russia.onrender.com/api/news"],["USA",39,-98,"https://crime-map-i742.onrender.com/api/news"],["JP",37,138,"https://japan-krimi-izjf.onrender.com/data/news.json"]];
+ for(const [n,la,lo,u] of labels){const v=await get(u);
+  L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="countLabel">${n} ${v||"—"}</div>`,iconSize:[70,22]})}).addTo(map);}
+}catch(e){}},2200);
 </script></body></html>
