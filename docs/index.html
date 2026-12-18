@@ -153,6 +153,6 @@ setTimeout(()=>{try{
 window._grid=[];
  for(let la=-60;la<=75;la+=15)for(let lo=-180;lo<180;lo+=15){let l=L.polyline([[la,lo],[la,lo+15]],{color:"#8a93a3",weight:.5,opacity:.18}).addTo(map);l._lo=lo+7;_grid.push(l)}
 for(let lo=-180;lo<=180;lo+=15){let l=L.polyline([[-60,lo],[80,lo]],{color:"#8a93a3",weight:.5,opacity:.18}).addTo(map);l._lo=lo;_grid.push(l)} 
- let wx=-200;setInterval(()=>{wx+=2;if(wx>220)wx=-220;(window._grid||[]).forEach(l=>{const d=Math.abs(l._lo-wx);const glow=Math.max(0,1-d/45);l.setStyle({color:glow>.25?"#7dff9a":"#8a93a3",opacity:.14+.65*glow,weight:.6+1.6*glow});});},50);
+ let wx=-200;setInterval(()=>{wx+=2;if(wx>220)wx=-220;(window._grid||[]).forEach(l=>{const d=Math.abs(l._lo-wx);const glow=Math.max(0,1-d/45);l.setStyle({color:glow>.25?"#7dff9a":"#8a93a3",opacity:.10+.13*glow,weight:.5+.3*glow});});},50);
 }catch(e){}},900);
 </script></body></html>
