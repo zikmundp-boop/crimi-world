@@ -27,7 +27,7 @@ footer{color:#9aa3b2;text-align:center;padding:2rem 1rem;font-size:.85rem}
 <div id="map" style="height:520px;border-radius:16px;border:1px solid #262c38;background:#0a0c10"></div>
 <div class="grid">
 <section class="card" id="europe"><h2>Crimi Europe</h2><p>Česko už běží, další země přibudou.</p>
-<a href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="soon">Slovensko · brzy</a><a class="soon">Polsko · brzy</a><a class="soon">Německo · brzy</a></section>
+<a href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="soon">Slovensko · brzy</a><a class="soon">Polsko · brzy</a><a href="https://crimi-austria.onrender.com">Crimi Austria</a><a class="soon">Německo · brzy</a></section>
 <section class="card" id="asia"><h2>Crimi Asia</h2><p>Japonsko podle prefektur, čerstvé zprávy každých 30 minut.</p>
 <a href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a><a class="soon">Korea · brzy</a><a class="soon">Tchaj-wan · brzy</a></section>
 <section class="card" id="america"><h2>Crimi America</h2><p>USA podle států, nejnovější zprávy z celé země.</p>
@@ -36,7 +36,7 @@ footer{color:#9aa3b2;text-align:center;padding:2rem 1rem;font-size:.85rem}
 <footer>Crimi World · Počet zpráv z médií není přesný počet trestných činů.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const LIVE={"Czechia":["Crimi CZ","https://krimi-cz-2.onrender.com"],"Czech Republic":["Crimi CZ","https://krimi-cz-2.onrender.com"],"United States of America":["Crimi USA","https://crime-map-i742.onrender.com"],"Japan":["Crimi Japan","https://japan-krimi-izjf.onrender.com"]};
+const LIVE={"Czechia":["Crimi CZ","https://krimi-cz-2.onrender.com"],"Czech Republic":["Crimi CZ","https://krimi-cz-2.onrender.com"],"United States of America":["Crimi USA","https://crime-map-i742.onrender.com"],"Japan":["Crimi Japan","https://japan-krimi-izjf.onrender.com"],"Austria":["Crimi Austria","https://crimi-austria.onrender.com"]};
 const map=L.map("map",{worldCopyJump:true}).setView([25,10],2);
 fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json").then(r=>r.json()).then(geo=>{
  L.geoJSON(geo,{style:f=>{const live=LIVE[f.properties.name];return{fillColor:live?"#e63946":"#1c2230",fillOpacity:live?.85:1,color:"#0d0f14",weight:.6}},
