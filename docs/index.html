@@ -1,1 +1,43 @@
-
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crimi World — mapa kriminality světa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0d0f14;color:#eef1f6}
+header{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid #262c38;background:#161a22}
+.brand{font-weight:800;letter-spacing:.04em;margin-right:.6rem}.brand b{color:#e63946}
+nav a{color:#9aa3b2;text-decoration:none;border:1px solid #262c38;border-radius:999px;padding:.25rem .8rem;font-size:.85rem}
+nav a:hover{color:#fff}main{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:2rem;margin:.5rem 0}.sub{color:#9aa3b2;margin-bottom:1.5rem}
+.map{background:#10141c;border:1px solid #262c38;border-radius:16px;padding:1rem}
+.region{cursor:pointer}.region:hover path{fill:#8c2b3a}.region text{fill:#eef1f6;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
+.card{background:#161a22;border:1px solid #262c38;border-radius:16px;padding:1.2rem}
+.card h2{margin:0 0 .5rem}.card p{color:#9aa3b2}
+.card a{display:inline-block;margin:.2rem .3rem .2rem 0;color:#fff;background:#e63946;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700}
+.card a.soon{background:#262c38;color:#9aa3b2}
+footer{color:#9aa3b2;text-align:center;padding:2rem 1rem;font-size:.85rem}
+</style></head><body>
+<header><span class="brand">CRIMI<b>.</b> WORLD</span><nav>
+<a href="https://krimi-cz-2.onrender.com">Crimi CZ</a>
+<a href="https://crime-map-i742.onrender.com">Crimi USA</a>
+<a href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a></nav></header>
+<main>
+<h1>Mapa kriminality světa</h1>
+<p class="sub">Kriminální zprávy podle regionů a zemí. Vyber region na mapě, nebo zemi níže.</p>
+<div class="map"><svg viewBox="0 0 1000 480" width="100%" role="img" aria-label="Mapa světa">
+<g class="region" onclick="location.hash='america'"><path d="M90 90 L300 70 L340 150 L280 210 L230 300 L190 420 L150 430 L170 300 L110 200 Z" fill="#3a2430" stroke="#262c38"/><text x="170" y="200">AMERICA</text></g>
+<g class="region" onclick="location.hash='europe'"><path d="M450 80 L580 70 L600 150 L540 200 L470 190 L440 140 Z" fill="#5c2432" stroke="#262c38"/><text x="475" y="140">EUROPE</text></g>
+<g class="region" onclick="location.hash='asia'"><path d="M600 70 L880 60 L920 160 L830 260 L760 240 L700 330 L660 240 L590 190 Z" fill="#3a2430" stroke="#262c38"/><text x="720" y="160">ASIA</text></g>
+<g><path d="M460 220 L580 210 L610 330 L540 430 L480 360 Z" fill="#1a1f29" stroke="#262c38"/><text x="500" y="320" fill="#9aa3b2">AFRICA</text></g>
+<g><path d="M800 330 L920 320 L940 400 L830 420 Z" fill="#1a1f29" stroke="#262c38"/><text x="835" y="380" fill="#9aa3b2">OCEANIA</text></g>
+</svg></div>
+<div class="grid">
+<section class="card" id="europe"><h2>Crimi Europe</h2><p>Česko už běží, další země přibudou.</p>
+<a href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="soon">Slovensko · brzy</a><a class="soon">Polsko · brzy</a><a class="soon">Německo · brzy</a></section>
+<section class="card" id="asia"><h2>Crimi Asia</h2><p>Japonsko podle prefektur, čerstvé zprávy každých 30 minut.</p>
+<a href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a><a class="soon">Korea · brzy</a><a class="soon">Tchaj-wan · brzy</a></section>
+<section class="card" id="america"><h2>Crimi America</h2><p>USA podle států, nejnovější zprávy z celé země.</p>
+<a href="https://crime-map-i742.onrender.com">Crimi USA</a><a class="soon">Kanada · brzy</a><a class="soon">Mexiko · brzy</a></section>
+</div></main>
+<footer>Crimi World · Počet zpráv z médií není přesný počet trestných činů.</footer>
+</body></html>
