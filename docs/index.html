@@ -24,7 +24,12 @@ footer{color:#9aa3b2;text-align:center;padding:2rem 1rem;font-size:.85rem}
 <main>
 <h1>Mapa kriminality světa</h1>
 <p class="sub">Kriminální zprávy podle regionů a zemí. Vyber region na mapě, nebo zemi níže.</p>
-<div id="map" style="height:520px;border-radius:16px;border:1px solid #262c38;background:#0a0c10"></div>
+<div id="cityClock" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:10px;background:#161a22;border:1px solid #262c38;border-radius:12px;margin-bottom:14px;font-size:15px"></div>
+<script>
+function tickClock(){const now=new Date();const cities=[["New York","America/New_York"],["Paříž","Europe/Paris"],["Tokio","Asia/Tokyo"],["Praha","Europe/Prague"]];
+ document.getElementById("cityClock").innerHTML=cities.map(([n,tz])=>`<span><b style="color:#e63946">${n}</b> ${now.toLocaleTimeString("cs-CZ",{timeZone:tz,hour:"2-digit",minute:"2-digit"})} · ${now.toLocaleDateString("cs-CZ",{timeZone:tz,day:"numeric",month:"numeric"})}</span>`).join("");}
+tickClock();setInterval(tickClock,30000);
+</script><div id="map" style="height:520px;border-radius:16px;border:1px solid #262c38;background:#0a0c10"></div>
 <div class="grid">
 <section class="card" id="europe"><h2>Crimi Europe</h2><p>Česko už běží, další země přibudou.</p>
 <a href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="soon">Slovensko · brzy</a><a class="soon">Polsko · brzy</a><a href="https://crimi-austria.onrender.com">Crimi Austria</a><a class="soon">Německo · brzy</a></section>
