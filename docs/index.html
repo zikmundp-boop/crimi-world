@@ -16,7 +16,26 @@ h1{font-size:2rem;margin:.5rem 0}.sub{color:#9aa3b2;margin-bottom:1.5rem}
 .card a{display:inline-block;margin:.2rem .3rem .2rem 0;color:#fff;background:#e63946;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700}
 .card a.soon{background:#262c38;color:#9aa3b2}
 footer{color:#9aa3b2;text-align:center;padding:2rem 1rem;font-size:.85rem}
-</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></head><body>
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><style>
+/* Responzivní úpravy: mobil, iPad, počítač */
+img,iframe{max-width:100%}
+@media(max-width:900px){
+ .grid{grid-template-columns:1fr!important}
+ #map{height:380px!important}
+ header,nav{flex-wrap:wrap}
+ h1{font-size:26px!important}
+}
+@media(max-width:600px){
+ body{padding:10px!important}
+ #map{height:300px!important}
+ h1{font-size:22px!important}
+ nav a{padding:6px 8px!important;font-size:14px}
+ #cityClock{gap:8px!important;font-size:13px!important}
+}
+@media(min-width:901px) and (max-width:1200px){
+ #map{height:460px!important}
+}
+</style></head><body>
 <header><span class="brand">CRIMI<b>.</b> WORLD</span><nav>
 <a href="https://krimi-cz-2.onrender.com">Crimi CZ</a>
 <a href="https://crime-map-i742.onrender.com">Crimi USA</a>
