@@ -148,4 +148,11 @@ setTimeout(async()=>{try{
  for(const [n,la,lo,u] of labels){const v=await get(u);
   L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="countLabel">${n} ${v||"—"}</div>`,iconSize:[70,22]})}).addTo(map);}
 }catch(e){}},2200);
+</script><script>
+setTimeout(()=>{try{
+ for(let la=-60;la<=75;la+=15)L.polyline([[la,-180],[la,180]],{color:"#8a93a3",weight:.5,opacity:.18,className:"graticule"}).addTo(map);
+ for(let lo=-180;lo<=180;lo+=15)L.polyline([[-60,lo],[80,lo]],{color:"#8a93a3",weight:.5,opacity:.18}).addTo(map);
+ let x=-180;const wave=L.polyline([[-60,x],[80,x]],{color:"#7dff9a",weight:2,opacity:.55}).addTo(map);
+ setInterval(()=>{x+=1.2;if(x>190)x=-190;wave.setLatLngs([[-60,x],[80,x]]);},60);
+}catch(e){}},900);
 </script></body></html>
