@@ -6,7 +6,7 @@
 header{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid #262c38;background:#161a22}
 .brand{font-weight:800;letter-spacing:.04em;margin-right:.6rem}.brand b{color:#e63946}
 nav a{color:#9aa3b2;text-decoration:none;border:1px solid #262c38;border-radius:999px;padding:.25rem .8rem;font-size:.85rem}
-nav a:hover{color:#fff}main{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem}
+nav a:hover{color:#fff}main{max-width:1600px;width:96vw;margin:0 auto;padding:1.5rem 1rem 3rem}
 h1{font-size:2rem;margin:.5rem 0}.sub{color:#9aa3b2;margin-bottom:1.5rem}
 .map{background:#10141c;border:1px solid #262c38;border-radius:16px;padding:1rem}
 .region{cursor:pointer}.region:hover path{fill:#8c2b3a}.region text{fill:#eef1f6;font-weight:700}
@@ -116,7 +116,7 @@ window.addEventListener("load",()=>{const map=document.getElementById("map"),pan
  if(map&&panel){const wrap=document.createElement("div");wrap.id="mapLayout";
   map.parentNode.insertBefore(wrap,map);wrap.appendChild(map);wrap.appendChild(panel);
   setTimeout(()=>{try{map.invalidateSize&&map.invalidateSize()}catch(e){}},300);}});
-</script><script>setTimeout(()=>{try{map.fitBounds([[-10,-165],[68,175]])}catch(e){}},600);</script><section id="statCubes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0"></section>
+</script><script>setTimeout(()=>{try{map.fitBounds([[5,-168],[70,182]])}catch(e){}},600);</script><section id="statCubes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0"></section>
 <script>
 async function cubeCounts(){
  const get=async u=>{try{const d=await (await fetch(u)).json();
