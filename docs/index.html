@@ -126,7 +126,7 @@ async function cubeCounts(){
  const cz=await get("https://krimi-cz-2.onrender.com/api/news");
  const at=await get("https://crimi-austria.onrender.com/api/news");const de=await get("https://crimi-germany.onrender.com/api/news");
  const jp=await get("https://krimi-cz-2.onrender.com/api/japan");const ru=await get("https://crimi-russia.onrender.com/api/news");const ca=await get("https://crimi-canada.onrender.com/api/news");const eu=await get("https://crimi-europe.onrender.com/api/news");
- const data=[["Amerika",usa+ca],["Evropa",eu||cz+at+de],["Asie",jp],["Rusko",ru]];
+ const data=[["Amerika (USA + Kanada)",usa+ca],["Evropa",eu||cz+at+de],["Asie",jp],["Rusko",ru]];
  const total=data.reduce((a,[,v])=>a+v,0)||1;
  document.getElementById("statCubes").innerHTML=data.map(([n,v])=>
   `<div style="background:${v&&v/total>=.4?"#2a1418":v&&v/total<=.15?"#12241a":"#241d12"};border:1px solid #262c38;border-top:3px solid ${v&&v/total>=.4?"#e63946":v&&v/total<=.15?"#2ecc71":"#f5a623"};border-radius:14px;padding:16px;text-align:center">
@@ -171,4 +171,4 @@ setTimeout(async()=>{try{
  map.eachLayer(l=>{if(l.feature){const name=l.feature.properties?.name;const n=en[name];
   if(n!==undefined)l.setStyle({fillColor:heatColors(n),fillOpacity:0.95});}});
 }catch(e){}},2500);
-</script></body></html>
+</script><script>(function(){document.querySelectorAll("header,nav,.top,.brand,.logo,h1").forEach(el=>{if(el.textContent.includes("CRIMI")&&!el.closest("a")){const a=document.createElement("a");a.href="https://crimiworld.com";a.className="logoHome";a.style.cssText="color:inherit;text-decoration:none;cursor:pointer";el.parentNode.insertBefore(a,el);a.appendChild(el);}});})();</script></body></html>
