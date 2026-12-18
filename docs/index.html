@@ -113,4 +113,24 @@ window.addEventListener("load",()=>{const map=document.getElementById("map"),pan
  if(map&&panel){const wrap=document.createElement("div");wrap.id="mapLayout";
   map.parentNode.insertBefore(wrap,map);wrap.appendChild(map);wrap.appendChild(panel);
   setTimeout(()=>{try{map.invalidateSize&&map.invalidateSize()}catch(e){}},300);}});
-</script><script>setTimeout(()=>{try{map.fitBounds([[-10,-165],[68,175]])}catch(e){}},600);</script></body></html>
+</script><script>setTimeout(()=>{try{map.fitBounds([[-10,-165],[68,175]])}catch(e){}},600);</script><section id="statCubes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0"></section>
+<script>
+async function cubeCounts(){
+ const get=async u=>{try{const d=await (await fetch(u)).json();
+   if(d.states)return Object.values(d.states).reduce((a,s)=>a+(s.count||0),0);
+   return (d.items||d.news||[]).length;}catch(e){return 0}};
+ const usa=await get("https://crime-map-i742.onrender.com/api/news");
+ const cz=await get("https://krimi-cz-2.onrender.com/api/news");
+ const at=await get("https://crimi-austria.onrender.com/api/news");
+ const jp=await get("https://japan-krimi-izjf.onrender.com/data/news.json");
+ const data=[["USA",usa],["Evropa",cz+at],["Asie",jp],["Rusko",0]];
+ const total=data.reduce((a,[,v])=>a+v,0)||1;
+ document.getElementById("statCubes").innerHTML=data.map(([n,v])=>
+  `<div style="background:#161a22;border:1px solid #262c38;border-top:3px solid #e63946;border-radius:14px;padding:16px;text-align:center">
+   <div style="color:#9aa3b2;font-weight:700;letter-spacing:2px">${n}</div>
+   <div style="font-size:34px;font-weight:800">${v?v:"—"}</div>
+   <div style="color:#e63946;font-weight:700">${v?Math.round(v/total*100)+" %":"brzy"}</div>
+   <div style="color:#9aa3b2;font-size:13px">zpráv zaznamenáno</div></div>`).join("");
+}
+cubeCounts();window.addEventListener('load',()=>{const l=document.getElementById('mapLayout'),s=document.getElementById('statCubes');if(l&&s)l.after(s);});
+</script></body></html>
