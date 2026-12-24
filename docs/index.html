@@ -35,7 +35,7 @@ img,iframe{max-width:100%}
 @media(min-width:901px) and (max-width:1200px){
  #map{height:460px!important}
 }
-</style></head><body>
+</style><style id="crimi-filter-style">.crimi-filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.crimi-filter-bar button{background:#262c38;color:#fff;border:0;border-radius:999px;padding:6px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}.crimi-filter-bar button.on,.crimi-filter-bar button[aria-pressed="true"]{background:#c94f5d}</style></head><body>
 <header><span class="brand">CRIMI<b>.</b> WORLD</span><nav>
 <a href="https://krimi-cz-2.onrender.com">Crimi CZ</a>
 <a href="https://crimi-austria.onrender.com">Crimi Austria</a>
@@ -58,7 +58,7 @@ tickClock();setInterval(tickClock,30000);
 <a href="https://crimi-asia.onrender.com">Celá Asie</a><a href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a><a class="soon">Korea · brzy</a><a class="soon">Tchaj-wan · brzy</a></section>
 <section class="card" id="america"><h2>Crimi America</h2><p>USA podle států, nejnovější zprávy z celé země.</p>
 <a href="https://crime-map-i742.onrender.com">Crimi USA</a><a href="https://crimi-canada.onrender.com">Crimi Canada</a><a class="soon">Mexiko · brzy</a></section>
-<section class="card"><h2>Crimi Russia</h2><p>Rusko — samostatný region mezi Evropou a Asií.</p><a href="https://crimi-russia.onrender.com">Otevřít Crimi Russia</a></section></div></main>
+<section class="card"><h2>Crimi Russia</h2><p>Rusko — samostatný region mezi Evropou a Asií.</p><a href="https://crimi-russia.onrender.com">Otevřít Crimi Russia</a></section></div><div id="catFilter" class="crimi-filter-bar"></div><script>(function(){const cats=[["Vše",null],["Vraždy",/vraž|zabit|mord|murder|killed|убий|tělo|leiche|body/i],["Drogy",/drog|pervitin|kokain|marihuan|drug|cocaine|meth|наркот|rauschgift/i],["Krádeže a loupeže",/krádež|loupež|vloup|diebstahl|raub|theft|robbery|steal|краж|ограбл/i],["Podvody",/podvod|betrug|fraud|scam|мошен/i],["Násilí a útoky",/útok|napad|pobod|střel|attack|assault|shoot|überfall|напад|стрель/i],["Nehody",/nehod|havár|unfall|accident|crash|дтп|авар/i]];const box=document.getElementById("catFilter");cats.forEach(([name,re],i)=>{const b=document.createElement("button");b.textContent=name;b.className=i?"":"on";b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("#latestList > div").forEach(el=>{el.style.display=(!re||re.test(el.textContent))?"":"none";});};box.appendChild(b);});const h=document.querySelector("h1");if(h)h.after(box);})();</script></main>
 <footer>Crimi World · Počet zpráv z médií není přesný počet trestných činů. · <a href="mailto:ads@crimiworld.com" style="color:#ff5a6a">Advertise with us: ads@crimiworld.com</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
