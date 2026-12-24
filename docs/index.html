@@ -143,7 +143,7 @@ setTimeout(async()=>{try{
   L.polyline(pts,{color:"#ff5a6a",weight:.7,opacity:.35,dashArray:"3 5"}).addTo(map);}
  for(let i=0;i<cities.length;i++)for(let j=i+1;j<cities.length;j++)if((i+j)%2==0)arc(cities[i],cities[j]);
  const get=async u=>{try{const d=await (await fetch(u)).json();return d.states?Object.values(d.states).reduce((a,s)=>a+(s.count||0),0):(d.items||[]).length}catch(e){return 0}};
- const labels=[["CZ",48.8,19,"https://krimi-cz-2.onrender.com/api/news"],["AT",45.8,13,"https://crimi-austria.onrender.com/api/news"],["DE",54.5,8,"https://crimi-germany.onrender.com/api/news"],["RU",60,90,"https://crimi-russia.onrender.com/api/news"],["USA",39,-98,"https://crime-map-i742.onrender.com/api/news"],["JP",37,138,"https://krimi-cz-2.onrender.com/api/japan"],["AS",35,105,"https://crimi-asia.onrender.com/api/news"],["CA",56,-106,"https://crimi-canada.onrender.com/api/news"]];
+ const labels=[["CZ",48.8,19,"https://krimi-cz-2.onrender.com/api/news"],["AT",45.8,13,"https://crimi-austria.onrender.com/api/news"],["DE",54.5,8,"https://crimi-germany.onrender.com/api/news"],["RU",60,90,"https://crimi-russia.onrender.com/api/news"],["USA",39,-98,"https://crime-map-i742.onrender.com/api/news"],["JP",37,138,"https://krimi-cz-2.onrender.com/api/japan"],["AS",35,105,"https://crimi-asia.onrender.com/api/news"],["CA",56,-106,"https://crimi-canada.onrender.com/api/news"],["GL",72,-40,"https://crimi-europe.onrender.com/api/news"]];
  for(const [n,la,lo,u] of labels){const v=await get(u);
   L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="countLabel">${n} ${v||"—"}</div>`,iconSize:[70,22]})}).addTo(map);}
 }catch(e){}},2200);
